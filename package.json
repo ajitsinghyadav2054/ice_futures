@@ -1,0 +1,24 @@
+{
+  "name": "ice-notices-monitor",
+  "version": "1.0.0",
+  "description": "Monitors ICE Futures U.S. Notices page and sends Teams alerts for new notices",
+  "main": "scraper/index.js",
+  "scripts": {
+    "start": "node scraper/index.js",
+    "dev": "node scraper/index.js",
+    "test-scrape": "node scraper/scraper.js",
+    "test-notify": "node scraper/notifier.js",
+    "test-db": "node scraper/db.js"
+  },
+  "keywords": ["ice", "notices", "scraper", "teams", "webhook", "mongodb"],
+  "author": "Ajit Yadav",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.6.7",
+    "dotenv": "^16.4.5",
+    "mongoose": "^8.2.0",
+    "node-cron": "^3.0.3",
+    "puppeteer": "^22.0.0",
+    "winston": "^3.11.0"
+  }
+}
