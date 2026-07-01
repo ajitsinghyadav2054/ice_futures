@@ -139,8 +139,37 @@ async function scrapeNotices() {
 
                         if (!anchor && cells.length === 0) return;
 
-                        const title = anchor ? anchor.innerText.trim() : (cells[0]?.innerText.trim() || '');
-                        const date = cells[1]?.innerText.trim() || cells[0]?.innerText.trim() || '';
+                        let title = '';
+                        let date = '';
+                        
+                        if (anchor) {
+                            title = anchor.innerText.trim();
+                            const anchorCell = anchor.closest('td');
+                            
+                            // Find the date by looking at other cells
+                            for (let i = 0; i < cells.length; i++) {
+                                if (cells[i] !== anchorCell) {
+                                    const text = cells[i].innerText.trim();
+                                    // A valid date string is usually reasonably short
+                                    if (text && text.length < 40) {
+                                        date = text;
+                                        break; // Found the date
+                                    }
+                                }
+                            }
+                        } else {
+                            title = cells[0]?.innerText.trim() || '';
+                            if (cells.length > 1) {
+                                date = cells[1]?.innerText.trim() || '';
+                            }
+                        }
+                        
+                        // Fallback in case we couldn't find a short date string
+                        if (!date && cells.length > 0) {
+                            const text0 = cells[0].innerText.trim();
+                            if (text0 !== title) date = text0;
+                        }
+
                         const rawText = row.innerText.trim();
                         const href = anchor ? anchor.getAttribute('href') : '';
                         const url = href
